@@ -1,0 +1,292 @@
+.mesa-uno {
+  position: relative;
+  background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+  border: 3px solid #334155;
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.barra-rivales {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.chip-jugador-uno {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.chip-jugador-uno.turno {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.16);
+}
+
+.chip-jugador-uno .cant {
+  background: #0f172a;
+  color: #facc15;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.chip-jugador-uno.en-uno .cant {
+  background: #ef4444;
+  color: #fff;
+  animation: pulsoUno 0.8s infinite alternate;
+}
+
+@keyframes pulsoUno {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+.barra-estado-uno {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.pill-info {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.badge-color {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.badge-color.rojo     { background: #dc2626; color: #fff; }
+.badge-color.azul     { background: #2563eb; color: #fff; }
+.badge-color.verde    { background: #16a34a; color: #fff; }
+.badge-color.amarillo { background: #eab308; color: #0f172a; }
+
+.btn-voz-mini {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.aviso-banner {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.centro-mesa-uno {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mazo-uno-caja, .pozo-uno-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mazo-uno-caja.robable {
+  cursor: pointer;
+}
+
+.mazo-uno-caja.robable .carta-uno {
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+  transform: scale(1.04);
+}
+
+.texto-pila {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.carta-uno {
+  width: 74px;
+  height: 110px;
+  border-radius: 12px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px;
+  position: relative;
+  user-select: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.carta-uno.rojo     { background: #dc2626; color: #fff; }
+.carta-uno.azul     { background: #2563eb; color: #fff; }
+.carta-uno.verde    { background: #16a34a; color: #fff; }
+.carta-uno.amarillo { background: #eab308; color: #0f172a; }
+.carta-uno.negro    { background: linear-gradient(135deg, #111827 0%, #374151 100%); color: #fff; }
+
+.carta-uno.dorso {
+  background: #0f172a;
+  align-items: center;
+  justify-content: center;
+}
+
+.carta-uno.dorso span {
+  background: #dc2626;
+  color: #facc15;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  transform: rotate(-18deg);
+  border: 2px solid #facc15;
+}
+
+.carta-uno.dorso small {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.uno-esquina {
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.uno-esquina.inf {
+  text-align: right;
+  transform: rotate(180deg);
+}
+
+.uno-ovalo {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  width: 46px;
+  height: 62px;
+  border-radius: 50%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  font-weight: 900;
+  transform: rotate(-15deg);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.mano-uno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 6px 2px;
+}
+
+.mano-uno .carta-uno.jugable {
+  cursor: pointer;
+}
+
+.mano-uno .carta-uno.jugable:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.35);
+}
+
+.mano-uno .carta-uno.no-jugable {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-gritar-uno {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #facc15;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.btn-gritar-uno.urgente {
+  opacity: 1;
+  animation: pulsoUno 0.6s infinite alternate;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.75);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 40;
+}
+
+.modal-box {
+  background: #1e293b;
+  border: 2px solid #facc15;
+  border-radius: 20px;
+  padding: 22px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grilla-colores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-elegir-color {
+  padding: 18px;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-elegir-color.rojo     { background: #dc2626; color: #fff; }
+.btn-elegir-color.azul     { background: #2563eb; color: #fff; }
+.btn-elegir-color.verde    { background: #16a34a; color: #fff; }
+.btn-elegir-color.amarillo { background: #eab308; color: #0f172a; }

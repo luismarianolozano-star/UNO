@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UNO P2P</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/uno.css" />
+  <script src="./js/peerjs.min.js"></script>
+</head>
+<body>
+  <nav class="barra-portal">
+    <a id="btn-volver-portal" href="https://github.io" class="link-portal">
+      ⬅️ Volver a Sala de Juegos
+    </a>
+  </nav>
+
+  <main class="app">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="tarjeta">
+      <header class="encabezado">
+        <h1>🌈 UNO Multijugador</h1>
+        <span class="badge">2 a 8 Jugadores • Wi-Fi P2P</span>
+      </header>
+
+      <div class="campo">
+        <label for="input-nombre">Tu nombre</label>
+        <input id="input-nombre" type="text" placeholder="Ej: Luis" maxlength="14" autocomplete="off" />
+      </div>
+
+      <!-- Selfie / Avatar -->
+      <div class="campo">
+        <label>Tu foto o personaje</label>
+        <div class="selector-avatar">
+          <div id="preview-avatar" class="avatar-circulo grande">🤠</div>
+          <div class="avatar-controles">
+            <label for="input-foto" class="btn-camara">📸 Sacar Selfie / Foto</label>
+            <input id="input-foto" type="file" accept="image/*" capture="user" class="oculto" />
+            <div id="lista-presets" class="presets-fila"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-principal" class="grupo-botones">
+        <button id="btn-abrir-crear" class="btn primario">Crear Sala</button>
+        <button id="btn-abrir-unir" class="btn secundario">Unirse a Sala</button>
+      </div>
+
+      <div id="panel-crear" class="subpanel oculto">
+        <h3>Nueva Partida</h3>
+        <p style="font-size:0.85rem; color:#cbd5e1;">Pueden jugar de 2 a 8 personas. ¡No te olvides de gritar UNO!</p>
+        <div class="fila-acciones">
+          <button id="btn-volver-crear" class="btn fantasma">Volver</button>
+          <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>
+        </div>
+      </div>
+
+      <div id="panel-unir" class="subpanel oculto">
+        <h3>Ingresar a una Sala</h3>
+        <div class="campo">
+          <label for="input-codigo">Código de 4 letras</label>
+          <input id="input-codigo" type="text" placeholder="Ej: A1B2" maxlength="4" style="text-transform: uppercase;" />
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-volver-unir" class="btn fantasma">Volver</button>
+          <button id="btn-conectar" class="btn primario">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: LOBBY -->
+    <section id="pantalla-lobby" class="tarjeta oculto">
+      <div class="info-sala">
+        <div>
+          <span class="etiqueta">CÓDIGO DE SALA</span>
+          <strong id="lbl-codigo" class="codigo-grande">----</strong>
+        </div>
+        <div class="reglas-activas">
+          <span class="pill">7 Cartas</span>
+          <span class="pill">2 a 8 Jugadores</span>
+        </div>
+      </div>
+
+      <div class="columna-equipo">
+        <h4 id="titulo-jugadores-lobby">Jugadores en sala (mínimo 2)</h4>
+        <ul id="lista-jugadores-lobby" class="lista-jugadores"></ul>
+      </div>
+
+      <button id="btn-empezar" class="btn primario oculto" disabled>Esperando jugadores...</button>
+    </section>
+
+    <!-- PANTALLA 3: MESA DE UNO -->
+    <section id="pantalla-mesa" class="mesa-uno oculto">
+      <header id="barra-rivales-uno" class="barra-rivales"></header>
+
+      <div class="barra-estado-uno">
+        <span id="lbl-sentido" class="pill-info">Sentido: ↻</span>
+        <span id="badge-color-activo" class="badge-color rojo">COLOR: ROJO</span>
+        <button id="btn-voz" class="btn-voz-mini">🔊 Voz</button>
+      </div>
+
+      <div id="aviso-uno" class="aviso-banner">¡Arrancó el UNO!</div>
+
+      <div class="centro-mesa-uno">
+        <div id="btn-robar-mazo" class="mazo-uno-caja">
+          <div class="carta-uno dorso">
+            <span>UNO</span>
+            <small id="lbl-quedan-uno">90</small>
+          </div>
+          <span class="texto-pila">Robar carta</span>
+        </div>
+
+        <div class="pozo-uno-caja">
+          <div id="contenedor-pozo-uno"></div>
+          <span class="texto-pila">Carta en juego</span>
+        </div>
+      </div>
+
+      <button id="btn-gritar-uno" class="btn-gritar-uno">📣 ¡GRITAR UNO!</button>
+      <button id="btn-pasar-turno" class="btn secundario oculto">⏭️ Pasar Turno</button>
+
+      <div id="mis-cartas-uno" class="mano-uno"></div>
+      
+      <!-- 1. Modal Selector de Color (al tirar Comodín o +4) -->
+      <div id="modal-color" class="modal-overlay oculto">
+        <div class="modal-box">
+          <h3>🎨 Elegí el nuevo color</h3>
+          <div class="grilla-colores">
+            <button type="button" class="btn-elegir-color rojo" data-color="rojo">ROJO</button>
+            <button type="button" class="btn-elegir-color azul" data-color="azul">AZUL</button>
+            <button type="button" class="btn-elegir-color verde" data-color="verde">VERDE</button>
+            <button type="button" class="btn-elegir-color amarillo" data-color="amarillo">AMARILLO</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Resumen de Ronda y Tabla de Puntos (Meta 500) -->
+      <div id="modal-ronda-uno" class="modal-overlay oculto">
+        <div class="modal-box">
+          <h3 id="titulo-ronda-uno" style="color:#facc15;">🎉 ¡Fin de Ronda!</h3>
+          <p id="subtitulo-ronda-uno" style="font-size:0.9rem;"></p>
+          <div id="tabla-puntos-uno" style="text-align:left; font-size:0.85rem; background:rgba(0,0,0,0.35); padding:10px; border-radius:10px;"></div>
+          <button id="btn-siguiente-ronda-uno" class="btn primario oculto">Siguiente Ronda ➡️</button>
+          <small id="lbl-espera-ronda-uno" style="color:#94a3b8;">Esperando al anfitrión...</small>
+        </div>
+      </div>
+
+      <!-- Modal Victoria -->
+      <div id="modal-victoria" class="modal-overlay oculto">
+        <div class="modal-box">
+          <span style="font-size:4rem;">🏆</span>
+          <h2 id="titulo-victoria">¡GANADOR!</h2>
+          <p id="detalle-victoria">Se quedó sin cartas</p>
+          <button id="btn-revancha" class="btn primario oculto">Jugar Revancha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
