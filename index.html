@@ -48,8 +48,16 @@
       </div>
 
       <div id="panel-crear" class="subpanel oculto">
-        <h3>Nueva Partida</h3>
-        <p style="font-size:0.85rem; color:#cbd5e1;">Pueden jugar de 2 a 8 personas. ¡No te olvides de gritar UNO!</p>
+        <h3>Configurar Partida</h3>
+
+        <div class="campo">
+          <label>Regla de +2 y +4</label>
+          <div class="selector-opciones" id="selector-acumular-uno">
+            <button type="button" class="opcion activa" data-valor="si">🔥 Acumulables (+2/+4)</button>
+            <button type="button" class="opcion" data-valor="no">📜 Oficial (Sin acumular)</button>
+          </div>
+        </div>
+
         <div class="fila-acciones">
           <button id="btn-volver-crear" class="btn fantasma">Volver</button>
           <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>

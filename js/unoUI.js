@@ -101,6 +101,13 @@ export function crearUnoUI({ onAccion }) {
       };
     }
 
+    const lblMazo = mazoCaja.querySelector(".texto-pila");
+      if (lblMazo) {
+        lblMazo.textContent = estado.penalizacionAcumulada > 0 && estado.puedeRobar
+          ? "💥 ROBAR +" + estado.penalizacionAcumulada + " CARTAS"
+          : "Robar carta";
+      }
+
     if ($("btn-pasar-turno")) {
       $("btn-pasar-turno").classList.toggle("oculto", !estado.puedePasar);
     }

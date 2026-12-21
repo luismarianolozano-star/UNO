@@ -6,6 +6,7 @@ import { AVATARES_BASE, procesarFotoArchivo, guardarAvatarPreset, obtenerAvatarG
 const $ = (id) => document.getElementById(id);
 
 let avatarActual = obtenerAvatarGuardado();
+let acumularCartas = true;
 let jugadoresSala = [];
 let partida = null;
 
@@ -73,6 +74,13 @@ $("input-foto").onchange = async (e) => {
 actualizarPreview();
 
 // --- Navegación y Sala ---
+$("selector-acumular-uno").querySelectorAll(".opcion").forEach((btn) => {
+  btn.onclick = () => {
+    $("selector-acumular-uno").querySelectorAll(".opcion").forEach((b) => b.classList.remove("activa"));
+    btn.classList.add("activa");
+    acumularCartas = btn.dataset.valor === "si";
+  };
+});
 $("btn-abrir-crear").onclick = () => { $("menu-principal").classList.add("oculto"); $("panel-crear").classList.remove("oculto"); };
 $("btn-volver-crear").onclick = () => { $("panel-crear").classList.add("oculto"); $("menu-principal").classList.remove("oculto"); };
 $("btn-abrir-unir").onclick = () => { $("menu-principal").classList.add("oculto"); $("panel-unir").classList.remove("oculto"); };
@@ -99,11 +107,9 @@ $("btn-conectar").onclick = async () => {
 };
 
 $("btn-empezar").onclick = () => {
-  partida = crearPartidaUno({ jugadoresLobby: jugadoresSala });
+  partida = crearPartidaUno({ jugadoresLobby: jugadoresSala, acumularCartas });
   red.difundirInicioJuego();
-  setTimeout(() => {
-    red.difundirEstadoPartida(partida);
-  }, 150);
+  setTimeout(() => red.difundirEstadoPartida(partida), 150);
 };
 
 
